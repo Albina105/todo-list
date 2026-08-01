@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Todo List — удобный список задач с сохранением в браузере">
+  <title>Todo List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Основной контейнер приложения -->
+  <main class="app">
+    <!-- Шапка с названием -->
+    <header class="header">
+      <div class="header__icon" aria-hidden="true">✓</div>
+      <h1 class="header__title">Todo List</h1>
+      <p class="header__subtitle">Организуйте свои задачи просто и удобно</p>
+    </header>
+
+    <!-- Форма добавления новой задачи -->
+    <section class="panel panel--form" aria-label="Добавление задачи">
+      <form class="todo-form" id="todoForm">
+        <label class="visually-hidden" for="todoInput">Новая задача</label>
+        <input
+          type="text"
+          id="todoInput"
+          class="todo-input"
+          placeholder="Что нужно сделать?"
+          autocomplete="off"
+          maxlength="200"
+          required
+        >
+        <button type="submit" class="btn btn--primary">
+          <span class="btn__text">Добавить</span>
+          <span class="btn__icon" aria-hidden="true">+</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Панель фильтров и статистики -->
+    <section class="panel panel--controls" aria-label="Фильтры и статистика">
+      <div class="stats" id="stats">
+        <span class="stats__item">
+          Всего: <strong id="totalCount">0</strong>
+        </span>
+        <span class="stats__item">
+          Активных: <strong id="activeCount">0</strong>
+        </span>
+        <span class="stats__item">
+          Выполнено: <strong id="completedCount">0</strong>
+        </span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр задач">
+        <button class="filter-btn active" type="button" data-filter="all">Все</button>
+        <button class="filter-btn" type="button" data-filter="active">Активные</button>
+        <button class="filter-btn" type="button" data-filter="completed">Выполненные</button>
+      </div>
+    </section>
+
+    <!-- Список задач -->
+    <section class="panel panel--list" aria-label="Список задач">
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+
+    <!-- Подвал с действиями -->
+    <footer class="footer">
+      <p class="footer__counter" id="counter">0 задач осталось</p>
+      <button class="btn btn--ghost" type="button" id="clearCompleted" hidden>
+        Очистить выполненные
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
